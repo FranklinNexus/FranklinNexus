@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Explore Franklin Kong’s GitHub activity and twelve paired attention measurements from a K3.">
+<title>Franklin Kong · GitHub activity and K3 attention</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script>
+<script defer src="plot.js"></script>
+<script defer src="app.js"></script>
+</head><body>
+<header>
+<a class="brand" href="https://github.com/FranklinNexus">
+<svg width="30" height="32" viewBox="0 0 30 32" aria-hidden="true"><path fill="#81f4de" d="M15 0 29 8 15 16 1 8Z"/><path fill="#438bed" d="M1 10 14 17.5V32L1 24Z"/><path fill="#29b6bc" d="M29 10 16 17.5V32L29 24Z"/></svg>
+Franklin Kong <span lang="zh">孔繁睿</span></a>
+<div class="actions"><button id="lang" type="button" aria-label="Switch to Chinese">中文</button><a href="https://github.com/FranklinNexus">GitHub ↗</a></div>
+</header>
+<main>
+<nav aria-label="Views"><a id="yearNav" href="#activity">GitHub activity</a><a id="k3Nav" href="#attention">K3 attention</a></nav>
+<div class="heading"><h1 id="heading">A year in code</h1><div id="modes" class="switch"><button id="first" type="button">3D</button><button id="second" type="button">Flat</button></div></div>
+<section class="panel" aria-labelledby="heading">
+<div id="mobileSummary"></div>
+<div id="plot"></div>
+<div id="status" aria-live="polite" aria-atomic="true"></div>
+<div class="scrub">
+<button type="button" id="prev" aria-label="Previous" title="Previous">←</button>
+<input type="range" id="range" min="0" max="364" aria-label="Day of year">
+<button type="button" id="next" aria-label="Next" title="Next">→</button>
+</div>
+</section>
+<div class="info"><p id="note"></p><a id="source" href="https://github.com/users/FranklinNexus/contributions">Source ↗</a></div>
+<noscript>Enable JavaScript to explore the data. <a href="https://github.com/FranklinNexus">View the charts on GitHub</a></noscript>
+</main>
+</body></html>
