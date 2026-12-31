@@ -1,97 +1,37 @@
-<div align="center">
+# Franklin Kong · 孔繁睿
 
-# Franklin Nexus
+I work on AI inference and build FPGA prototypes. I want to design models and chips together for AI that can keep up with people in real time.
 
-**Founder and systems builder. Four projects, built in public.**
+**Open to research collaborations and engineering roles** in model architecture, inference systems and AI hardware. [Email me ↗](mailto:kfr3413745914@gmail.com)
 
-[Jinstone](https://github.com/Jinstone-Limited) · [Szigor Research](https://github.com/Szigor-Research) · [Juno Oversight](https://github.com/FranklinNexus/Juno-Oversight) · [SurferGarage](https://github.com/SurferGarage)
+## How do we build AI for a world that doesn’t take turns?
 
-<br />
+Three people are sketching on a whiteboard. Someone points and says, “Connect that one to the box on the left.” Their hand moves. “Wait, I meant the other one.”
 
-[![Writing](https://img.shields.io/badge/Writing-Wisdom_Echoes-111111?style=flat-square)](https://wisdomechoes.net)
-[![X](https://img.shields.io/badge/X-FranklinNexus-111111?style=flat-square)](https://x.com/FranklinNexus)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-FranklinNexus-0A66C2?style=flat-square)](https://www.linkedin.com/in/FranklinNexus)
-[![Email](https://img.shields.io/badge/Email-Contact-6B7280?style=flat-square)](mailto:kfr3413745914@gmail.com)
+What should the model remember about the first gesture? Which decisions need to happen on the device? I’d start by measuring how late someone can say “wait” and still stop the wrong edit. Then I’d trace where those milliseconds go.
 
-</div>
+## Two experiments in inference and hardware
 
----
+### One query row. Why use a block of sixteen?
 
-## Projects 
+On a K3, I used [RuyiAI Profiler](https://github.com/FranklinNexus/ruyiai-profiler) to compare two block sizes for an FP16 attention kernel. With one query row per head and a KV length of 4,096, changing `BLOCK_M` from 16 to 1 cut the median time per call from **51.771 ms to 12.291 ms**. The smaller block won all 12 paired runs.
 
-<table>
-<tr>
-<td width="50%" valign="top">
+![K3 single-row attention. Median call time fell from 51.771 ms to 12.291 ms.](assets/k3.svg)
 
-<sub>01 · FOUNDER · BUILDING</sub>
+[Explore the paired measurements ↗](https://franklinnexus.github.io/ruyiai-profiler-demo/attention/)
 
-### [Jinstone / 径石](https://github.com/Jinstone-Limited)
+### Which part of a quantized dot product belongs in hardware?
 
-**Routing-first inference on open silicon.**
+In the `Q4_0 × Q8_0` dot product in `llama.cpp`, each operand shares one scale across 32 values. That let me keep floating point out of the FPGA. I built 32 parallel multipliers and a five-level adder tree in SystemVerilog, leaving software to apply the two scales to the sum.
 
-Jinstone works on the path from workload profiling to deployable acceleration: MoE routing, matmul hotspots, RISC-V extensions, simulation, and FPGA validation.
+![The FPGA computes the integer dot product. Software applies the two FP16 scales.](assets/ax7020.svg)
 
-`MoE` `RISC-V` `FPGA` `Inference`
+On an AX7020 board, the integer results matched the reference exactly for **all 74 test vectors**.
 
-[Project →](https://github.com/Jinstone-Limited)
+## Background
 
-</td>
-<td width="50%" valign="top">
+- I work on RuyiAI inference optimization at the Institute of Software, Chinese Academy of Sciences.
+- Next, I’m joining [VELOXIS AI · 微路智能](https://www.veloxis-tech.com/) as an NPU compiler intern.
+- I study Microelectronic Science and Engineering at Xi’an Jiaotong-Liverpool University. Earlier, I co-founded SurferGarage.
 
-<sub>02 · FOUNDER · ACTIVE RESEARCH</sub>
-
-### [Szigor Research](https://github.com/Szigor-Research)
-
-**Evidence-bound systems for market decisions.**
-
-Szigor Research is the public research identity for LASZLO and JANOS. Its reference systems turn point-in-time evidence, explicit risk gates, deterministic execution, and recoverable state into inspectable engineering practice.
-
-`Policy` `Execution` `Quant` `Audit`
-
-[Organization](https://github.com/Szigor-Research) · [KeyVeil](https://github.com/Szigor-Research/KeyVeil) · [Omni](https://github.com/Szigor-Research/Omni-Asset-Quant-Terminal)
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-<sub>03 · INDEPENDENT · OPEN SOURCE</sub>
-
-### [Juno Oversight](https://github.com/FranklinNexus/Juno-Oversight)
-
-**The runtime for long-running AI work.**
-
-Juno gives agent work durable checkpoints, deterministic review gates, bounded autonomy, replay, and human-approved promotion. Models generate; gates decide.
-
-`Runtime` `Oversight` `Agents` `Tauri`
-
-[Repository](https://github.com/FranklinNexus/Juno-Oversight) · [Architecture](https://github.com/FranklinNexus/Juno-Oversight/blob/main/wiki/juno-architecture.md) · [Quick start](https://github.com/FranklinNexus/Juno-Oversight#quick-start)
-
-</td>
-<td width="50%" valign="top">
-
-<sub>04 · CO-BUILDER · PUBLISHING</sub>
-
-### [浪前 SurferGarage](https://github.com/SurferGarage)
-
-**Open startup education for young builders.**
-
-SurferGarage turns founder interviews, field records, playbooks, and failure cases into a beginner-first path for learning entrepreneurship.
-
-`Media` `Education` `Playbooks` `Community`
-
-[Organization](https://github.com/SurferGarage) · [Startup Playbook](https://github.com/SurferGarage/Startup-playbook) · [Learning path](https://github.com/SurferGarage/.github/blob/main/docs/LEARNING_PATH.md)
-
-</td>
-</tr>
-</table>
-
----
-
-<div align="center">
-
-**Shanghai · Hong Kong**
-
-[wisdomechoes.net](https://wisdomechoes.net) · [Telegram](https://t.me/FranklinNexus) · [Sponsor](https://afdian.com/a/FranklinNexus)
-
-</div>
+If you’re building a model that needs to respond while the world is still changing, [I’d love to hear what breaks first](mailto:kfr3413745914@gmail.com).

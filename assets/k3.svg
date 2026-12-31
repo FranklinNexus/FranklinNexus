@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 816 143" role="img" aria-labelledby="title desc">
+<title id="title">K3 · Single-row attention</title><desc id="desc">With one query row per head, reducing BLOCK_M from 16 to 1 reduced median call time from 51.771 ms to 12.291 ms. All 12 matched pairs were faster.</desc>
+<rect width="816" height="143" rx="12" fill="#101f30"/>
+<g font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace" fill="#f3f7fc">
+<g font-size="13" letter-spacing="1.3" fill="#adbed1"><text x="36" y="32">BLOCK_M</text><text x="258" y="32">MEDIAN CALL TIME</text><text text-anchor="end" x="780" y="32">K3  /  FP16</text></g>
+<rect x="36" y="53" rx="1.5" width="6" height="18" fill="#71e3ce"/><rect x="45" y="53" rx="1.5" width="6" height="18" fill="#7895b9"/><rect x="54" y="53" rx="1.5" width="6" height="18" fill="#7895b9"/><rect x="63" y="53" rx="1.5" width="6" height="18" fill="#7895b9"/><rect x="72" y="53" rx="1.5" width="6" height="18" fill="#7895b9"/><rect x="81" y="53" rx="1.5" width="6" height="18" fill="#7895b9"/><rect x="90" y="53" rx="1.5" width="6" height="18" fill="#7895b9"/><rect x="99" y="53" rx="1.5" width="6" height="18" fill="#7895b9"/><rect x="108" y="53" rx="1.5" width="6" height="18" fill="#7895b9"/><rect x="117" y="53" rx="1.5" width="6" height="18" fill="#7895b9"/><rect x="126" y="53" rx="1.5" width="6" height="18" fill="#7895b9"/><rect x="135" y="53" rx="1.5" width="6" height="18" fill="#7895b9"/><rect x="144" y="53" rx="1.5" width="6" height="18" fill="#7895b9"/><rect x="153" y="53" rx="1.5" width="6" height="18" fill="#7895b9"/><rect x="162" y="53" rx="1.5" width="6" height="18" fill="#7895b9"/><rect x="171" y="53" rx="1.5" width="6" height="18" fill="#7895b9"/><rect x="36" y="95" rx="1.5" width="6" height="18" fill="#71e3ce"/>
+<g font-size="17" text-anchor="end"><text x="218" y="68">16</text><text x="218" y="110">1</text></g>
+<path d="M258 48V118" stroke="#415169"/>
+<rect x="258" y="53" width="394" height="18" fill="#7895b9" rx="3"/>
+<rect x="258" y="95" width="93.540" height="18" fill="#71e3ce" rx="3"/>
+<g font-size="18" text-anchor="end"><text x="780" y="68">51.771 ms</text><text x="780" y="110" fill="#71e3ce">12.291 ms</text></g>
+</g>
+</svg>
