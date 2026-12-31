@@ -4,7 +4,7 @@
 
 ### Selected work
 
-**[RuyiAI Profiler](https://github.com/FranklinNexus/ruyiai-profiler)** — Trace a Triton call to the kernel it launches and compare runs side by side. [Explore 12 K3 runs ↗](https://franklinnexus.github.io/FranklinNexus/#attention)
+**[RuyiAI Profiler](https://github.com/FranklinNexus/ruyiai-profiler)** — Trace a Triton call to the kernel it launches and compare runs side by side.
 
 **Quantized dot product on FPGA** — I built a 32-lane SystemVerilog datapath for the integer part of a Q4 × Q8 dot product in `llama.cpp`. All 74 test vectors matched the reference on an AX7020 board. [View the datapath ↗](https://github.com/FranklinNexus/FranklinNexus/blob/main/assets/ax7020.svg)
 
